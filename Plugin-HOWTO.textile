@@ -174,7 +174,7 @@ zen_editor = ZenEditor()
 zen_editor.set_context(context)
 </code></pre>
 
-Or, you may simply pass @context@ object for constructor:
+Or, you may simply pass @context@ object to constructor:
 <pre><code>
 from zen_editor import ZenEditor
 
