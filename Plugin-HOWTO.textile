@@ -163,3 +163,20 @@ That's it, now you're ready to use Zen Coding in your favorite editor.
 h3. Note for JavaScript users
 
 JavaScript doesn't have any standard ways to manage packages, as Python does. So, in order to use ZC you have to include all the .js files from @javascript@ package in execution scope, including files in @filters@ subdirectory. Some editors (like PSPad) force you to use a single-file package. In this case, you have to concat all the required files in one. I do this with "Ant":http://ant.apache.org/: there's a "build.xml":http://github.com/sergeche/zen-coding/blob/master/build.xml file that describes which files and in which order should be concatenated for proper ZC initialization.
+
+h3. Note for Python users
+
+In Python, you have create instance of @ZenCoding@ class first and then set up context:
+<pre><code>
+from zen_editor import ZenEditor
+
+zen_editor = ZenEditor()
+zen_editor.set_context(context)
+</code></pre>
+
+Or, you may simply pass @context@ object for constructor:
+<pre><code>
+from zen_editor import ZenEditor
+
+zen_editor = ZenEditor(context)
+</code></pre>
