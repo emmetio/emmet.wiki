@@ -12,7 +12,7 @@ Snippets and abbreviations of ZC becoming more and more modern and mature. Multi
 'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};'
 </code></pre>  
 
-It's a @bsha@ (border shadow)  CSS snippet with 4 tabstops defined as @${N:placeholder}@. When expanded, you'll get @-webkit-box-shadow: hoff voff blur rgba(0,0,0,0.5);@ and can quickly traverse between @hoff@, @voff@, @blur@ and  @rgba(0,0,0,0.5);@ tokens with Tab key, changing values as needed. If you don't want to use placeholders for your tabstobs, you may also define them as @$N@ (for example: @$1@, @$2@ and so on).
+It's a @bsha@ (box shadow)  CSS snippet with 4 tabstops defined as @${N:placeholder}@. When expanded, you'll get @-webkit-box-shadow: hoff voff blur rgba(0,0,0,0.5);@ and can quickly traverse between @hoff@, @voff@, @blur@ and  @rgba(0,0,0,0.5);@ tokens with Tab key, changing values as needed. If you don't want to use placeholders for your tabstobs, you may also define them as @$N@ (for example: @$1@, @$2@ and so on).
 
 Another great feature of multiple tabstops is that they can be _linked_. Let's upgrade out previous snippet to
 
