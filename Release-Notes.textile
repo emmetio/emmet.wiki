@@ -1,6 +1,6 @@
 h2. Developer preview of upcoming features (May 1, 2010)
 
-Current developer previews are available for Aptana, Espresso and TextMate in Downloads section
+Current developer previews are available for Aptana, Espresso and TextMate in "Downloads":http://github.com/sergeche/zen-coding/downloads section
 
 Current features:
 
