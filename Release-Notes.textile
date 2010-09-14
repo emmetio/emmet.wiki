@@ -43,9 +43,9 @@ ZC content assist is automatically installs for every opened editor in Aptana/Ec
 
 Sometimes (many times, actually; I'm investigating this problem) you'll find that automatic content assist doesn't work for known editors. If this happens, simply call it manually (Ctrl+Alt+↓ by default) and it will fix automatic popup
 
-h3. Using dollar sing ($) in snippets ~(Aptana, Espresso, TextMate)~
+h3. Using dollar sign ($) in snippets ~(Aptana, Espresso, TextMate)~
 
-Dollar sing ($) has a special meaning in Zen Coding: it used for items numbering and variables. But now you can use it in your snippets as is by _double-escaping_ it:
+Dollar sign ($) has a special meaning in Zen Coding: it used for items numbering and variables. But now you can use it in your snippets as is by _double-escaping_ it:
 
 <pre><code>
 'dbc': '\\$db->connect();'
