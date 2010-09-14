@@ -1,0 +1,52 @@
+h2. Developer preview of upcoming features (May 1, 2010)
+
+Current developer previews are available for Aptana, Espresso and TextMate in Downloads section
+
+Current features:
+
+h3. Multiple tabstops ~(Aptana, Espresso, TextMate)~
+
+Snippets and abbreviations of ZC becoming more and more modern and mature. Multiple tabstops allows you to traverse between certain points of expanded abbreviation using Tab key. Zen Coding's tabstops works pretty much the same as TextMate ones. Consider the following example:
+
+<pre><code>
+'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};'
+</code></pre>  
+
+It's a @bsha@ (border shadow)  CSS snippet with 4 tabstops defined as @${N:placeholder}@. When expanded, you'll get @-webkit-box-shadow: hoff voff blur rgba(0,0,0,0.5);@ and can quickly traverse between @hoff@, @voff@, @blur@ and  @rgba(0,0,0,0.5);@ tokens with Tab key, changing values as needed. If you don't want to use placeholders for your tabstobs, you may also define them as @$N@ (for example: @$1@, @$2@ and so on).
+
+Another great feature of multiple tabstops is that they can be _linked_. Let's upgrade out previous snippet to
+
+<pre><code>
+'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};\n-moz-box-shadow: $1 $2 $3 $4;\n-ms-box-shadow: $1 $2 $3 $4;\nbox-shadow: $1 $2 $3 $4;'
+</code></pre>
+
+When expanded, you'll get four @border-shadow@ rules for different browsers. As you can see, tabstop indexes are the same for every rule. Thus, changing tabstop value (@voff@, for eample) for one rule will affect the three others. Try out the following abbreviations to better understand how tabstops and Tab traversing works:
+
+* CSS: @bsha@, @brad+bsha@
+* HTML: @link:css*3@
+
+h3. Almost-native abbreviation expanding by Tab key ~(Aptana/Eclipse only)~
+
+This frequently-asked feature finally comes out in Aptana/Eclipse IDE. _EclipseMonkey_ plugin, which powers Zen Coding plugin in Aptana/Eclipse, allows me to control IDE at a very low level. As a result, I was able to hook on Tab key to expand abbreviation. _Almost-native_ means that I'm not actually listen to keyboard events, but a document modifications. When ZC see that a document was modified by a @\t@ character, it removes this character and expands abbreviation instead. The good thing about this approach is that it doesn't breaks special behavior of Tab key like code indentation and tabstops traversing. But there are few downsides: a small delay between key press and abbreviation expanding and a tab character at the end of expression if you undo expanding.
+
+h3. Content assist ~(Aptana/Eclipse only)~
+
+Content assist allows you to write code even faster:
+
+!http://media.chikuyonok.ru/zc/content-assist.png!
+
+
+ZC content assist is automatically installs for every opened editor in Aptana/Eclipse and works in two modes: automatic for know editors (automatically shows content assist as you type) and manual for other editors (you should press a keystroke—Ctrl+Alt+↓ by default—to open content assist window). The reason for splitting editors by known and unknown is to not bother you when you writing, for example, a JavaScript code. Known editors are:
+
+* Aptana's CSS and HTML editors 
+* Eclipse WTP's CSS, HTML and XSL editors
+
+Sometimes (many times, actually; I'm investigating this problem) you'll find that automatic content assist doesn't work for known editors. If this happens, simply call it manually (Ctrl+Alt+↓ by default) and it will fix automatic popup
+
+h3. Using dollar sing ($) in snippets ~(Aptana, Espresso, TextMate)~
+
+Dollar sing ($) has a special meaning in Zen Coding: it used for items numbering and variables. But now you can use it in your snippets as is by _double-escaping_ it:
+
+<pre><code>
+'dbc': '\\$db->connect();'
+</code></pre>
