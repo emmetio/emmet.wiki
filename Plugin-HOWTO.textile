@@ -149,9 +149,10 @@ var zen_controller = {
 
 Note that you have to pass @zen_editor@ object to action. All actions requires only one mandatory argument: _editor instance_, but _wrap_with_abbreviation_ action also requires a second attribute: the abbreviation. Because asking user to enter something is editor-dependent action, you have to use editor's API to show user popup dialog, and then pass entered value to action.
 
-All actions are defined in "zen_actions.js":http://github.com/sergeche/zen-coding/blob/master/javascript/zen_actions.js or "zen_actions.py":http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_actions.py. Note that there's a slightly different implementations in JavaScript and Python version. In JS, all available actions are registered at the end of file with @zen_coding.registerAction()@ method. In Python all actions are functions itself, so you can refer to them by thier names. For example, __expand_abbreviation__ action is defined as:
+All actions are defined in "zen_actions.js":http://github.com/sergeche/zen-coding/blob/master/javascript/zen_actions.js or "zen_actions.py":http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_actions.py. Note that there's a slightly different implementations in JavaScript and Python version. In JS, all available actions are registered at the end of file with @zen_coding.registerAction()@ method. In Python all actions are functions itself, so you can refer to them by their names. For example, __expand_abbreviation__ action is defined as:
 
 <pre><code>
+@zencoding.action
 def expand_abbreviation(editor, syntax=None, profile_name=None):
 	...
 </code></pre>

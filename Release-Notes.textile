@@ -5,38 +5,21 @@ Version 0.7 introduces brand new abbreviation parser which solves a lot of probl
 * _group multiplication_: @dl>(dt+dd)*4@
 * _text nodes_: @a[href=/]{Click here}@
 
-Watch my *screencast* about new features to better understand how they works.
+Text nodes are not just element’s properties — they are stand-alone abbreviation elements. For example, these abbreviations are perfectly valid:
 
-h3. Multiple tabstops ~(Aptana, Espresso, TextMate, Komodo Edit)~
+@{sample text}@
+@{item number $ ${nl}}*5@
+@p>{Click }+a{here}+{ to continue}@
 
-Multiple tabstops allows you to traverse between certain points of expanded abbreviation using _Tab_ key. Zen Coding’s tabstops works pretty much the same as TextMate ones:
-
-<pre><code>
-'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};'
-</code></pre>  
-
-It's a @bsha@ (box shadow) CSS snippet with 4 tabstops defined as @${N:placeholder}@. When expanded, you’ll get @-webkit-box-shadow: hoff voff blur rgba(0,0,0,0.5);@ and can quickly traverse between @hoff@, @voff@, @blur@ and  @rgba(0,0,0,0.5);@ tokens with Tab key, changing values as needed. If you don’t want to use placeholders for your tabstobs, you may also define them as @$N@ (for example: @$1@, @$2@ and so on).
-
-Another great feature of multiple tabstops is that they can be _linked_. Let’s upgrade out previous snippet to
-
-<pre><code>
-'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};\n-moz-box-shadow: $1 $2 $3 $4;\n-ms-box-shadow: $1 $2 $3 $4;\nbox-shadow: $1 $2 $3 $4;'
-</code></pre>
-
-When expanded, you’ll get four @border-shadow@ rules for different browsers. As you can see, tabstop indexes are the same for every rule. Thus, changing tabstop value (@voff@, for example) for one rule will affect the three others. Try out the following abbreviations to better understand how tabstops and Tab traversing works:
-
-* CSS: @bsha@, @brad+bsha@
-* HTML: @link:css*3@
-
-*Developers:* you can use generic @zen_coding.processTextBeforePaste(text, escape_fn, tabstop_fn)@ function to either transform tabstops format for your editor or to remove them if your editor doesn’t support tabstops.
+Note that @span{text}@ and @span>{text}@ may produce the same result, but they works differently. With @span>{text}@ notation you’re _explicitly change parent context_, while @span{text}@ only sets current element’s value. Try to expand these abbreviations to better understand how it works: @p>a{one}+em{two}@ vs. @p>a>{one}+em{two}@ 
 
 h3. Upgraded “Wrap With Abbreviation” action
 
-One of the most powerful tool from Zen Coding package was greatly improved: now you can decide where to put wrapped content with @$#@ placeholder. Watch my *screencast* to better understand how it works and the go to "online demo":http://zen-coding.ru/codemirror/ and try to wrap some text with these abbreviations:
+One of the most powerful tool from Zen Coding package was greatly improved: now you can decide where to put wrapped content with @$#@ placeholder. Go to "online demo":http://zen-coding.ru/codemirror/ and try to wrap some text with these abbreviations:
 
-* @ul>li*>a{Click at $#}@
-* @span[title=$#]{Element’s title is $#}*@
-* @ul>li*>span{$#}+{ }+a[title=$#]{$#}@
+@ul>li*>a{Click at $#}@
+@span[title=$#]{Element’s title is $#}*@
+@ul>li*>span{$#}+{ }+a[title=$#]{$#}@
 
 Also, if you’re wrapping list items like:
 
@@ -53,8 +36,35 @@ h3. New actions
 * _Increment/decrement number_ – allows you to increment number under cursor by 1, 10 or 0.1.
 * _Evaluate Math Expression_ – evaluates simple math expression like @50/2+10@ left to current cursor position.
 * _Select Next/Previous Item_ – quickly select next/previous item in HTML (opening tag name, full attribute, attribute’s name) and CSS (rule, full property, property value).
-* _Reflect CSS Value_ – allows you to quickly paste current (under your cursor) CSS property’s value into the same vendor-prefixed properties of the same rule.
-* _Encode/decode image to data:URI_ — converts image under cursor to data:URL format and vice versa.
+* _Reflect CSS Value_ – allows you to quickly paste current (under your cursor) CSS property’s value into the same vendor-prefixed properties of the same rule. Try to put cursor inside @-webkit-border-radius@ property (or its value) in the following example and run this action:
+<pre><code>
+-webkit-border-radius: 10px;
+-moz-border-radius: 5px;
+border-radius: 5px;
+</code></pre>
+* _Encode/decode image to data:URI_ — converts image under cursor to data:URL format and vice versa. Place your cursor inside @src@ attribute of @<img>@ tag or inside @url()@ CSS value and run this action.
+
+h3. Multiple tabstops ~(Aptana/Eclipse, Espresso, TextMate, Komodo Edit)~
+
+Multiple tabstops allows you to traverse between certain points of expanded abbreviation using _Tab_ key. Zen Coding’s tabstops works pretty much the same as TextMate ones:
+
+<pre><code>
+'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};'
+</code></pre>  
+
+It's a @bsha@ (box shadow) CSS snippet with 4 tabstops defined as @${N:placeholder}@. When expanded, you’ll get @-webkit-box-shadow: hoff voff blur rgba(0,0,0,0.5);@ and can quickly traverse between @hoff@, @voff@, @blur@ and  @rgba(0,0,0,0.5);@ tokens with Tab key, changing values as needed. If you don’t want to use placeholders for your tabstobs, you may also define them as @$N@ (for example: @$1@, @$2@ and so on).
+
+Another great feature of multiple tabstops is that they can be _linked_. Let’s upgrade out previous snippet to:
+<pre><code>
+'bsha': '-webkit-box-shadow: ${1:hoff} ${2:voff} ${3:blur} ${4:rgba(0,0,0,0.5)};\n-moz-box-shadow: $1 $2 $3 $4;\n-ms-box-shadow: $1 $2 $3 $4;\nbox-shadow: $1 $2 $3 $4;'
+</code></pre>
+
+When expanded, you’ll get four @border-shadow@ rules for different browsers. As you can see, tabstop indexes are the same for every rule. Thus, changing tabstop value (@voff@, for example) for one rule will affect the three others. Try out the following abbreviations to better understand how tabstops and Tab traversing works:
+
+* CSS: @bsha@, @brad+bsha@
+* HTML: @link:css*3@
+
+*Developers:* you can use generic @zen_coding.processTextBeforePaste(text, escape_fn, tabstop_fn)@ function to either transform tabstops format for your editor or to remove them if your editor doesn’t support tabstops.
 
 h3. Other changes
 
@@ -63,10 +73,10 @@ h3. Other changes
 * Abbreviations like @select>option*4@ (i.e. block elements inside inline elements) now expanded correctly.
 * CSS snippets can be augmented with ! char to produce @!important@ properties: @pos:a!@ → @position:absolute !important;@
 * Abbreviations and snippets with colons (like @pos:a@) are automatically aliased with dashed names (i.e. @pos:a@ → @pos-a@) for faster typing.  
-* New output profile option: leave tag’s and attribute’s name case as is
+* New output profile option: leave tag’s and attribute’s name case as is.
 * New @|s@ (single line) filter to output expanded or wrapped abbreviations as a single line. Useful in programming languages like JavaScript to not break strings.
-* Python users (TextMate, Coda, Espresso, etc) can put @my_sen_settings.py@ file in their system home folder (i.e. @~/my_zen_settings.py@)
-* *HUGE* amount of bugs were fixed in TextMate bundle, especially with Unicode support 
+* Python users (TextMate, Coda, Espresso, etc) can put @my_sen_settings.py@ file in their system home folder (i.e. @~/my_zen_settings.py@).
+* *HUGE* amount of bugs were fixed in TextMate bundle, especially with Unicode support.
 * Many bugfixes: see "Google Code Issues":http://code.google.com/p/zen-coding/issues/list?can=1&q=milestone%3D0.7+status%3AFixed
 
 For developers:
