@@ -1,4 +1,4 @@
-h2. v0.7 (March 13, 2001)
+h2. v0.7 (March 13, 2011)
 
 Version 0.7 introduces brand new abbreviation parser which solves a lot of problems from previous releases (especially with groups) and provides new features:
 
