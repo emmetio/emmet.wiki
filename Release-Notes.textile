@@ -11,7 +11,7 @@ Text nodes are not just element’s properties — they are stand-alone abbrevia
 @{item number $ ${nl}}*5@
 @p>{Click }+a{here}+{ to continue}@
 
-Note that @span{text}@ and @span>{text}@ may produce the same result, but they works differently. With @span>{text}@ notation you’re _explicitly change parent context_, while @span{text}@ only sets current element’s value. Try to expand these abbreviations to better understand how it works: @p>a{one}+em{two}@ vs. @p>a>{one}+em{two}@ 
+Note that @span{text}@ and @span>{text}@ may produce the same result, but they work differently. With @span>{text}@ notation you’re _explicitly change parent context_, while @span{text}@ only sets current element’s value. Try to expand these abbreviations to better understand how it works: @p>a{one}+em{two}@ vs. @p>a>{one}+em{two}@ 
 
 h3. Upgraded “Wrap With Abbreviation” action
 
