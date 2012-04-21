@@ -7,18 +7,28 @@ In order to add ZC support to your editor you have to do two things:
 
 ## Implementing Zen Editor interface
 
-Zen Coding is written in pure JavaScript and Python 2.5+, without any external dependencies. Both implementations are pretty identical and tries to follow best coding standards of their languages. This, all JavaScript methods are written in `camelCase` and Python methods are written in `snake_case`. For example, `zen_coding.expandAbbreviation()` in JavaScript is the same as `zen_coding.expand_abbreviation()` in Python.
+Zen Coding is written in pure JavaScript and Python 2.5+, with no external dependencies. 
 
-The main problem for ZC is that every editor provides a different API for manipulating text buffer. Adding ZC support for new editor prior v0.6 was a very hard work: you had to rewrite every action (like "Expand Abbreviation") for your editor’s API, introducing inconsistencies and incompatibilities with newer versions of ZC core. But since v0.6, all ZC actions relies on standard editor interface:
+Both implementations are pretty identical and try to follow the coding standards of their respective languages. So, JavaScript methods use `camelCase`, while Python methods use `snake_case`. For example, `zen_coding.expandAbbreviation()` in JavaScript is equivalent to `zen_coding.expand_abbreviation()` in Python.
 
-* [for JavaScript](http://github.com/sergeche/zen-coding/blob/master/javascript/zen_editor.js)
-* [for Python](http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_editor.py)
+The main challenge for Zen Coding is that every editor provides a different API for manipulating text buffers. Before Zen Coding v0.6, adding support for new editors was very hard work: every action (like *Expand Abbreviation*) had to be rewritten for each editor’s API. Besides being a lot of work, it introduced compatibility and consistency issues with newer versions of Zen Coding’s core. 
 
-Let’s create a sample JavaScript interface implementation for, say, [Komodo Edit](http://www.activestate.com/komodo/). (You can open the [existing plugin](http://github.com/sergeche/zen-coding/blob/master/plugins/komodo/zencoding/content/js/) for reference.)
+**That’s why since v0.6, all Zen Coding actions rely on standard editor interface:**
 
-(Remember the `camelCase` and `snake_case` differences between JavaScript and Python!)
+* [JavaScript](http://github.com/sergeche/zen-coding/blob/master/javascript/zen_editor.js)
+* [Python](http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_editor.py)
 
-Komodo provides a [decent API](http://docs.activestate.com/komodo/5.2/macroapi.html) for editor manipulation. The first thing you should know before writing implementation is that almost every modern editor allows you to edit multiple files. So there may be 10 opened text files, but only one of them is _active_: this is where you typing text right now. Many editors provide APIs with a collection of opened text buffers with a pointer to the active one. In Komodo, it’s `ko.views.manager.currentView`. In terms of Zen Editor interface, it’s a _context_ object. Setting up context object is the very first thing you should do before calling any ZC action. Let’s implement it:
+### Walkthru: Creating a JavaScript Interface
+
+Let’s create a sample JavaScript interface implementation for, say, [Komodo Edit](http://www.activestate.com/komodo/). You can open the [existing plugin](http://github.com/sergeche/zen-coding/blob/master/plugins/komodo/zencoding/content/js/) for reference.
+
+(Remember: since this walkthru is using the JavaScript interface, we’ll be using `camelCase` for now.)
+
+Komodo provides a [decent API](http://docs.activestate.com/komodo/5.2/macroapi.html) for manipulating the editor. Every modern editor can edit multiple files simultaneously—but only one of them is **active** (the editor you’re typing in right now). Therefore, most editor APIs provide a collection of open text buffers with a pointer to the active one. 
+
+In Komodo, it’s `ko.views.manager.currentView`. In terms of Zen Editor interface, it’s a **context object**.  Setting up a context object is the very first thing you should do before calling any Zen Coding action. 
+
+Let’s implement it.
 
 ```javascript
 zen_editor = {
@@ -31,13 +41,15 @@ zen_editor = {
 }
 ```
 
-Pretty simple, isn’t it? Setting up context object is a good place to setup ZC core for current editor’s code style. Let’s change default ZC’s newline and indentation characters according to current editor. Komodo provides a `scimoz` object which holds important information:
+Pretty simple, isn’t it? Setting up context object is also a good place to setup the Zen Coding core for current editor’s coding style. 
+
+Let’s change default Zen Coding’s newline- and indent-characters according to current editor. Komodo provides a `scimoz` object that holds important info:
 	
 
 ```javascript
 setContext: function(context) {
 	this.context = context;
-	this.scimoz = context.scintilla.scimoz;
+	this.scimoz  = context.scintilla.scimoz;
 
  		// get indentation characters
 	if (this.scimoz.useTabs) {
@@ -65,9 +77,11 @@ setContext: function(context) {
 }
 ```
 
-Okay! We’ve set up our context object. Now we have to implement the other methods. 
+Awesome! We’ve set up our context object. 
 
-It’s pretty straightforward. For example, the `createSelection()` method is used creating a selection. Since Komodo’s API method `scimoz.setSel(start, end)` stands for this, we simply write:
+Now we have to implement the other methods. It’s pretty straightforward. 
+
+For example, the `createSelection()` method is used creating a selection. Since Komodo’s API method `scimoz.setSel(start, end)` does this, we simply write:
 
 
 ```javascript
@@ -76,12 +90,11 @@ createSelection: function(start, end) {
 }
 ```
 
-
 Every method has a little documentation describing how it should work. 
 
-Let’s take a closer look at `replaceContent()` method. The `value` string argument might contain special string tokens, called **caret placeholders**. These tokens represent where your editor should place caret after pasting the generated code into your editor. 
+Let’s take a closer look at `replaceContent()` method. It has a `value` argument, which is a string.  The `value` argument might contain special string tokens, called **caret placeholders**. These tokens represent where your editor should place caret after the generated code is pasted into your editor. 
 
-For example, `replaceContent` might receive the following string:
+For example, `replaceContent` might receive a string like this:
 
 
 ```html
@@ -89,7 +102,9 @@ For example, `replaceContent` might receive the following string:
 ```
 
 
-The `{%::zen-caret::%}` token is a **caret placeholder**.  There are two places where you can put the caret. Some editors (like TextMate or Espresso) understand special token patterns, and use them for quick jumping between certain places with the Tab key. For editors like this, you can replace the internal caret placeholders with `$#` tokens, like so:
+The `{%::zen-caret::%}` token is the **caret placeholder**.  
+
+There are two places where you can put the caret. Some editors (like TextMate or Espresso) understand special token patterns, and use them for quick-Tabbing to certain points in your code. For editors like this, you can replace the caret placeholders (`{%::zen-caret::%}`) with `$#` tokens, like so:
 
 	
 ```html
@@ -101,7 +116,9 @@ But, since Komodo doesn’t support Tab jumping, we have to:
 
 1. remember index of the first caret token occurrence
 1. remove these tokens from string, and 
-1. call `setCaretPos()` method
+1. call the `setCaretPos()` method
+
+Let’s do that now.
 
 
 ```javascript
@@ -126,7 +143,7 @@ replaceContent: function(value, start, end) {
 
 Take a look at `getSyntax()` method. Some editors provide APIs for getting current scope’s syntax (HTML, XML, CSS, etc.). 
 
-Komodo has a `document.language` attribute that reflects current *document’s* syntax, but not the *scope*. If we’re editing CSS inside an HTML `<style>` tag, the editor still tells us we’re in `html` syntax. In this case, you can use ZC’s HTML matcher to get current tag. 
+Komodo has a `document.language` attribute that provides the current *document’s* syntax, but not the *scope*. So, if we were editing CSS within an HTML `<style>` tag, the editor would still say we’re in `html` syntax. In these cases, you can use ZC’s HTML matcher to get current tag. 
 
 If it’s the `<style>` tag, change syntax to `css`:
 
@@ -151,13 +168,16 @@ getSyntax: function(){
 }
 ```
 
-**Now we’re finished with a Zen Editor implementation.** 
+**That’s it! We’ve completed a Zen Editor implementation!** 
 
 Check out the [existing plugin](http://github.com/sergeche/zen-coding/tree/master/plugins) implementations to gain a better understanding how it works. There’s also ready-to-use code snippets.
 
+
 ## Writing a controller
 
-After implementing Zen Editor interface, you have to call predefined ZC action, like "Expand Abbreviation", when user wants it (e.g. pressed a keystroke). In other words, you have to write a controller which set up your Zen Editor interface and run Zen Coding action. This is a pretty trivial part. Komodo has a [commandsOverlay.xul](http://github.com/sergeche/zen-coding/blob/master/plugins/komodo/zencoding/content/commandsOverlay.xul) file that defines which JavaScript function should be called when clicks on menu item or hit a keystroke:
+After implementing **Zen Editor** interface, you have to call predefined **Zen Coding action** (like *Expand Abbreviation*) when the user wants it (e.g. pressed a keystroke). In other words, you have to write a controller that sets up the Zen Editor interface and runs Zen Coding actions. 
+
+This is a pretty trivial part. Komodo has a [commandsOverlay.xul](http://github.com/sergeche/zen-coding/blob/master/plugins/komodo/zencoding/content/commandsOverlay.xul) file that defines which JavaScript function should be called when clicks on menu item or hit a keystroke:
 
 
 ```xml
@@ -181,11 +201,13 @@ var zen_controller = {
 ```
 
 
-Note that you have to pass `zen_editor` object to action. All actions have a mandatory _editor instance_ argument. But the _wrap_with_abbreviation_ action also requires another argument: the abbreviation. Since asking the user to enter something is an editor-dependent action, you have to use editor’s API to show a popup dialog, then pass entered value to action.
+**Note**: You have to pass the `zen_editor` object to the action. All actions require an argument with the *editor instance*. 
+
+The `wrap_with_abbreviation` action also requires another argument: the **abbreviation**. Since asking the user to enter something is an editor-dependent action, you have to use editor’s API to show a popup dialog, then pass whatever the user types to the action.
 
 All actions are defined in [zen_actions.js](http://github.com/sergeche/zen-coding/blob/master/javascript/zen_actions.js) or [zen_actions.py](http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_actions.py). 
 
-Note that there’s slightly different implementations between the JavaScript and Python versions. In JS, all available actions are registered at the end of file with the `zen_coding.registerAction()` method. In Python, all actions are themselves functions, so you can refer to them by their names. 
+Note that there’s slightly different implementations between the JavaScript and Python versions. In JS, all actions are registered at the end of the file with calls to `zen_coding.registerAction()`. In Python, all actions are themselves functions, so you can refer to them by their names. 
 
 For example, the `expand_abbreviation` action is:
 
@@ -199,17 +221,18 @@ def expand_abbreviation(editor, syntax=None, profile_name=None):
 
 To call it, use `zen_coding.run_action('expand_abbreviation', zen_editor)`
 
-That’s it! Now you’re ready to use Zen Coding in your favorite editor.
+
+**That’s it! Now you’re ready to use Zen Coding in your favorite editor.**
 
 
-### Note for JavaScript users
+### Notes: JavaScript
 
 JavaScript doesn’t have a standard way to manage packages (as Python does). So, in order to use Zen Coding, you’ll have to include all the `*.js` files from the `javascript` package in execution scope (including files in the `filters` subdirectory). Some editors (like PSPad) force you to use a single-file package. In this case, you have to concatenate all the required files in one. 
 
 I do this with [Ant](http://ant.apache.org/). There’s a [build.xml](http://github.com/sergeche/zen-coding/blob/master/build.xml) file that describes which files should be concatenated (and in which order) for proper ZC initialization.
 
 
-### Note for Python users
+### Notes: Python
 
 In Python, you have create instance of `ZenCoding` class first,  then set up the context:
 
