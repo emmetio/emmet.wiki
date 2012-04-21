@@ -1,11 +1,12 @@
 Zen Coding v0.6 offers a new API for extending you editor with ZC actions. 
 
-In order to add ZC support to your editor you have to do two things:
+In order to add Zen Coding support to your editor you have to do two things:
 
 1. Implement Zen Editor interface
-1. Write a simple controller that calls ZC actions on user interaction
+1. Write a simple controller that calls Zen Coding actions on user interaction
 
-## Implementing Zen Editor interface
+
+# Implementing Zen Editor interface
 
 Zen Coding is written in pure JavaScript and Python 2.5+, with no external dependencies. 
 
@@ -18,7 +19,7 @@ The main challenge for Zen Coding is that every editor provides a different API 
 * [JavaScript](http://github.com/sergeche/zen-coding/blob/master/javascript/zen_editor.js)
 * [Python](http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_editor.py)
 
-### Walkthru: Creating a JavaScript Interface
+## Walk-Thru: Implementing the Zen Editor Interface (in JavaScript)
 
 Let’s create a sample JavaScript interface implementation for, say, [Komodo Edit](http://www.activestate.com/komodo/). You can open the [existing plugin](http://github.com/sergeche/zen-coding/blob/master/plugins/komodo/zencoding/content/js/) for reference.
 
@@ -173,7 +174,7 @@ If it’s the `<style>` tag, change syntax to `css`:
 Check out the [existing plugin](http://github.com/sergeche/zen-coding/tree/master/plugins) implementations to gain a better understanding how it works. There’s also ready-to-use code snippets.
 
 
-## Writing a controller
+# Writing a controller
 
 After implementing **Zen Editor** interface, you have to call predefined **Zen Coding action** (like *Expand Abbreviation*) when the user wants it (e.g. pressed a keystroke). In other words, you have to write a controller that sets up the Zen Editor interface and runs Zen Coding actions. 
 
@@ -225,16 +226,16 @@ To call it, use `zen_coding.run_action('expand_abbreviation', zen_editor)`
 **That’s it! Now you’re ready to use Zen Coding in your favorite editor.**
 
 
-## Quick Final Notes
+# Quick Final Notes
 
-### JavaScript
+## JavaScript
 
 JavaScript doesn’t have a standard way to manage packages (as Python does). So, in order to use Zen Coding, you’ll have to include all the `*.js` files from the `javascript` package in execution scope (including files in the `filters` subdirectory). Some editors (like PSPad) force you to use a single-file package. In this case, you have to concatenate all the required files in one. 
 
 I do this with [Ant](http://ant.apache.org/). There’s a [build.xml](http://github.com/sergeche/zen-coding/blob/master/build.xml) file that describes which files should be concatenated (and in which order) for proper ZC initialization.
 
 
-### Python
+## Python
 
 In Python, you have create instance of `ZenCoding` class first,  then set up the context:
 
