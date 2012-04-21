@@ -225,14 +225,16 @@ To call it, use `zen_coding.run_action('expand_abbreviation', zen_editor)`
 **That’s it! Now you’re ready to use Zen Coding in your favorite editor.**
 
 
-### Notes: JavaScript
+## Quick Final Notes
+
+### JavaScript
 
 JavaScript doesn’t have a standard way to manage packages (as Python does). So, in order to use Zen Coding, you’ll have to include all the `*.js` files from the `javascript` package in execution scope (including files in the `filters` subdirectory). Some editors (like PSPad) force you to use a single-file package. In this case, you have to concatenate all the required files in one. 
 
 I do this with [Ant](http://ant.apache.org/). There’s a [build.xml](http://github.com/sergeche/zen-coding/blob/master/build.xml) file that describes which files should be concatenated (and in which order) for proper ZC initialization.
 
 
-### Notes: Python
+### Python
 
 In Python, you have create instance of `ZenCoding` class first,  then set up the context:
 
