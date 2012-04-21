@@ -31,14 +31,14 @@ In Komodo, it’s `ko.views.manager.currentView`. In terms of Zen Editor interfa
 Let’s implement it.
 
 ```javascript
-zen_editor = {
-	this.context = null;
-	
-	// 'ctx' is a 'ko.views.manager.currentView' object
-	setContext: function(ctx) {
-		this.context = ctx;
-	}
-}
+    zen_editor = {
+        this.context = null;
+        
+        // 'ctx' is a 'ko.views.manager.currentView' object
+        setContext: function(ctx) {
+            this.context = ctx;
+        }
+    }
 ```
 
 Pretty simple, isn’t it? Setting up context object is also a good place to setup the Zen Coding core for current editor’s coding style. 
@@ -47,34 +47,34 @@ Let’s change default Zen Coding’s newline- and indent-characters according t
 	
 
 ```javascript
-setContext: function(context) {
-	this.context = context;
-	this.scimoz  = context.scintilla.scimoz;
-
- 		// get indentation characters
-	if (this.scimoz.useTabs) {
-		indentation = '\t';
-	} else {
-		// using core zen_coding.repeatString() method to repeat string as many 
-		// times as we need: zen_coding.repeatString('a', 4) -> 'aaaa'
-		indentation = zen_coding.repeatString(' ', this.scimoz.indent);
-	}
-	
-	// setup ZC core
-	zen_coding.setVariable('indentation', indentation);
-
- 		// get newline character
-	switch (this.scimoz.eOLMode) {
-		case 0: // windows
-			zen_coding.setNewline('\r\n');
-			break;
-		case 1: // mac os classic 
-			zen_coding.setNewline('\r');
-			break;
-		default: // unix 
-			zen_coding.setNewline('\n');
-	}
-}
+    setContext: function(context) {
+        this.context = context;
+        this.scimoz  = context.scintilla.scimoz;
+    
+        // get indentation characters
+        if (this.scimoz.useTabs) {
+            indentation = '\t';
+        } else {
+            // using core zen_coding.repeatString() method to repeat string as many 
+            // times as we need: zen_coding.repeatString('a', 4) -> 'aaaa'
+            indentation = zen_coding.repeatString(' ', this.scimoz.indent);
+        }
+        
+        // setup ZC core
+        zen_coding.setVariable('indentation', indentation);
+    
+        // get newline character
+        switch (this.scimoz.eOLMode) {
+            case 0:     // windows
+                zen_coding.setNewline('\r\n');
+                break;
+            case 1:     // mac os classic 
+                zen_coding.setNewline('\r');
+                break;
+            default:    // unix 
+                zen_coding.setNewline('\n');
+        }
+    }
 ```
 
 Awesome! We’ve set up our context object. 
@@ -122,22 +122,22 @@ Let’s do that now.
 
 
 ```javascript
-replaceContent: function(value, start, end) {
-	...
-	
-	var caret_placeholder = zen_coding.getCaretPlaceholder(); // get '{%::zen-caret::%}', do not hardcode it!
-	var caret_pos = this.getCaretPos(); // get current caret position
-	
-	// find new caret position
-	var new_pos = value.indexOf(caret_placeholder);
-	if (new_pos != -1) {
-		caret_pos += new_pos; // adjust caret position
-		value = value.split(caret_placeholder).join(''); // remove placeholders from string
-	}
-
-	this.scimoz.replaceTarget(value.length, value); // paste new content
-	this.setCaretPos(caret_pos); // place caret
-}
+    replaceContent: function(value, start, end) {
+        ...
+        
+        var caret_placeholder = zen_coding.getCaretPlaceholder(); // get '{%::zen-caret::%}', do not hardcode it!
+        var caret_pos = this.getCaretPos(); // get current caret position
+        
+        // find new caret position
+        var new_pos = value.indexOf(caret_placeholder);
+        if (new_pos != -1) {
+            caret_pos += new_pos; // adjust caret position
+            value = value.split(caret_placeholder).join(''); // remove placeholders from string
+        }
+    
+        this.scimoz.replaceTarget(value.length, value); // paste new content
+        this.setCaretPos(caret_pos); // place caret
+    }
 ```
 
 
@@ -149,23 +149,23 @@ If it’s the `<style>` tag, change syntax to `css`:
 
 
 ```javascript
-getSyntax: function(){
-	
-		var syntax = this.context.document.language.toLowerCase(),
-			caret_pos = this.getCaretPos();
-
-		if (syntax == 'html') {
-			// get the context tag
-			var pair = zen_coding.html_matcher.getTags(this.getContent(), caret_pos);
-			if (pair && pair[0] && pair[0].type == 'tag' && pair[0].name.toLowerCase() == 'style') {
-				// check that we’re actually inside the tag
-				if (pair[0].end <= caret_pos && pair[1].start >= caret_pos)
-					syntax = 'css';
-			}
-		}
-
-	return syntax;
-}
+    getSyntax: function(){
+        
+        var syntax = this.context.document.language.toLowerCase(),
+            caret_pos = this.getCaretPos();
+    
+        if (syntax == 'html') {
+            // get the context tag
+            var pair = zen_coding.html_matcher.getTags(this.getContent(), caret_pos);
+            if (pair && pair[0] && pair[0].type == 'tag' && pair[0].name.toLowerCase() == 'style') {
+                // check that we're actually inside the tag
+                if (pair[0].end <= caret_pos && pair[1].start >= caret_pos)
+                    syntax = 'css';
+            }
+        }
+    
+        return syntax;
+    }
 ```
 
 **That’s it! We’ve completed a Zen Editor implementation!** 
@@ -181,7 +181,7 @@ This is a pretty trivial part. Komodo has a [commandsOverlay.xul](http://github.
 
 
 ```xml
-<broadcaster
+    <broadcaster
         id="cmd_zencoding_expand_abbreviation"
         key="key_cmd_zencoding_expand_abbreviation"
         desc="Zen Coding: Expand Abbreviation"
@@ -192,12 +192,12 @@ As you can see, this item calls `zen_controller.runAction('expand_abbreviation')
 
 
 ```javascript
-var zen_controller = {
-	runAction: function(action_name) {
-		zen_editor.setContext(ko.views.manager.currentView);
-		zen_coding.runAction(action_name, zen_editor);
-	}
-}
+    var zen_controller = {
+        runAction: function(action_name) {
+            zen_editor.setContext(ko.views.manager.currentView);
+            zen_coding.runAction(action_name, zen_editor);
+        }
+    }
 ```
 
 
@@ -213,9 +213,9 @@ For example, the `expand_abbreviation` action is:
 
 
 ```python
-@zencoding.action
-def expand_abbreviation(editor, syntax=None, profile_name=None):
-	...
+    @zencoding.action
+    def expand_abbreviation(editor, syntax=None, profile_name=None):
+        ...
 ```
 
 
@@ -240,10 +240,10 @@ In Python, you have create instance of `ZenCoding` class first,  then set up the
 
 
 ```python
-from zen_editor import ZenEditor
-
-zen_editor = ZenEditor()
-zen_editor.set_context(context)
+    from zen_editor import ZenEditor
+    
+    zen_editor = ZenEditor()
+    zen_editor.set_context(context)
 ```
 
 
@@ -251,7 +251,7 @@ Alternatively, you can simply pass a `context` object to the constructor:
 
 
 ```python
-from zen_editor import ZenEditor
-
-zen_editor = ZenEditor(context)
+    from zen_editor import ZenEditor
+    
+    zen_editor = ZenEditor(context)
 ```
