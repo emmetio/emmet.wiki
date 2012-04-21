@@ -11,7 +11,7 @@ Zen Coding is written in pure JavaScript and Python 2.5+, without any external d
 
 The main problem for ZC is that every editor provides a different API for manipulating text buffer. Adding ZC support for new editor prior v0.6 was a very hard work: you had to rewrite every action (like "Expand Abbreviation") for your editor’s API, introducing inconsistencies and incompatibilities with newer versions of ZC core. But since v0.6, all ZC actions relies on standard editor interface:
 
-* [for JavaScript](http://github.com/sergeche/zen-coding/blob/master/javascript/)zen_editor.js
+* [for JavaScript](http://github.com/sergeche/zen-coding/blob/master/javascript/zen_editor.js)
 * [for Python](http://github.com/sergeche/zen-coding/blob/master/python/zencoding/zen_editor.py)
 
 Let’s create a sample JavaScript interface implementation for, say, [Komodo Edit](http://www.activestate.com/komodo/). (You can open the [existing plugin](http://github.com/sergeche/zen-coding/blob/master/plugins/komodo/zencoding/content/js/) for reference.)
